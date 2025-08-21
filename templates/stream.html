@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تشخیص زنده صدا</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <div class="theme-toggle-container">
+    <button id="theme-toggle">
+      <span class="toggle-ball">🌓</span>
+    </button>
+  </div>
+
+  <div class="container">
+
+    <h1>تشخیص صدا به صورت پیوسته</h1>
+
+    <div class="card-grid">
+      <div class="card import-card">
+        <div class="mic-wrapper">
+          <div class="mic-circle"></div>
+          <div class="mic-icon">🎤</div>
+        </div>
+        <p style="margin-top:15px;">برای شروع، دکمه <b>Shift + R</b> رو فشار بدهید یا کلید <b>Space</b> رو نگه دارید.</p>
+        <p id="recording-status" style="margin-top:10px; font-weight:bold; color:var(--accent);"></p>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <textarea id="output-text" placeholder="متن خروجی در اینجا نمایش داده می‌ شود..." rows="10"></textarea>
+      <div class="text-actions" style="margin-top: 10px;">
+        <button onclick="clearText()">🗑 پاک کردن</button>
+        <button onclick="copyText()">📋 کپی</button>
+        <button onclick="exportToPDF()">📄 خروجی PDF</button>
+        <button onclick="exportToWord()">📝 خروجی Word</button>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/them.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/stream.js') }}"></script>
+
+</body>
+</html>

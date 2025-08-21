@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ضبط صدا</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <div class="theme-toggle-container">
+    <button id="theme-toggle">
+      <span class="toggle-ball">🌓</span>
+    </button>
+  </div>
+
+  <div class="container">
+
+    <h1>ضبط صدا و تبدیل به متن</h1>
+
+    <div class="card-grid">
+      <div class="card import-card" style="pointer-events:auto;">
+        <div class="icon">🎤</div>
+        <h2>Voice Recorder</h2>
+        <p>صدای خود را ضبط کنید و سپس ارسال کنید.</p>
+        <div style="margin-top:15px;">
+          <button id="record-btn" class="send-btn">🎙 شروع ضبط</button>
+          <button id="stop-btn" class="send-btn" disabled>⏹ پایان</button>
+          <button id="reset-btn" class="send-btn" disabled>🔄 بازضبط</button>
+          <div id="timer-red-circle">
+            <p id="timer" style="margin-top:10px; font-weight:bold;">00:00</p>
+            <span id="recording-indicator" style="display:none;"></span>
+          </div>
+          <audio id="audio-playback" controls style="display:none; margin-top:10px; width:100%;"></audio>
+        </div>
+        <button id="send-btn" class="send-btn" disabled>Send</button>
+      </div>
+    </div>
+
+    <div id="processing-container" style="display: none; margin-top: 30px; text-align: center;">
+      <p id="processing-text">در حال پردازش...</p>
+      <div id="spinner" class="spinner"></div>
+      <div id="checkmark" style="display:none; font-size: 2rem; color: green;">✔️</div>
+      <p id="success-message" style="display:none; color: green;">پردازش با موفقیت انجام شد!</p>
+    </div>
+    
+    <div style="margin-top: 40px;">
+      <textarea id="output-text" placeholder="متن خروجی در اینجا نمایش داده می‌ شود..." rows="10"></textarea>
+      <div class="text-actions" style="margin-top: 10px;">
+        <button onclick="clearText()">🗑 پاک کردن</button>
+        <button onclick="copyText()">📋 کپی</button>
+        <button onclick="exportToPDF()">📄 خروجی PDF</button>
+        <button onclick="exportToWord()">📝 خروجی Word</button>
+      </div>
+    </div>
+
+  </div>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/them.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/record.js') }}"></script>
+  
+
+
+</body>
+</html>

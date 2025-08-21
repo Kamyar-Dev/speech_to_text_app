@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تبدیل صدا به متن</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <div class="theme-toggle-container">
+    <button id="theme-toggle">
+      <span class="toggle-ball">🌓</span>
+    </button>
+  </div>
+
+  <div class="container">
+
+    <h1>تبدیل آنلاین صدا به متن</h1>
+
+    <div class="card-grid">
+
+      <div class="card" onclick="location.href='{{ url_for('upload.audio_upload') }}'">
+        <div class="icon">📁</div>
+        <h2>تبدیل فایل صوتی</h2>
+        <p>فایل صوتی خود را آپلود کنید و متن آن را دریافت نمایید.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('record.record_audio') }}'">
+        <div class="icon">🎤</div>
+        <h2>ضبط صدا</h2>
+        <p>با استفاده از میکروفن صدای خود را ضبط و تبدیل به متن کنید.</p>
+      </div>
+
+      <div class="card" onclick="location.href='{{ url_for('stream.live_stream') }}'">
+        <div class="icon">⏱️</div>
+        <h2>تشخیص پیوسته</h2>
+        <p>در زمان واقعی صحبت کنید و به متن تبدیل شود.</p>
+      </div>
+      
+    </div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='js/them.js') }}"></script>
+
+</body>
+</html>

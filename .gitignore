@@ -1,0 +1,14 @@
+# Ignore virtual environment
+venv/
+
+# Ignore Python cache
+__pycache__/
+
+# Ignore uploads (اختیاری)
+uploads/
+
+# Ignore Whisper models (حجم بالا)
+*.pt
+
+# Ignore macOS system files (در صورت وجود)
+.DS_Store

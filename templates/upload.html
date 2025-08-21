@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تبدیل فایل صوتی</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+  <div class="theme-toggle-container">
+    <button id="theme-toggle">
+      <span class="toggle-ball">🌓</span>
+    </button>
+  </div>
+
+  <div class="container">
+
+    <h1>تبدیل فایل صوتی به متن</h1>
+
+    <div class="card-grid">
+      <div class="card import-card">
+        <label for="audio-file" class="import-label">
+          <div class="icon">📁</div>
+          <h2>Import</h2>
+          <p>یک فایل صوتی انتخاب کنید</p>
+        </label>
+        <form id="upload-form" enctype="multipart/form-data">
+          <input type="file" id="file-input" name="audio" style="display: none">
+          <button type="button" id="browse-btn" class="send-btn">Browse</button>
+          <button type="submit" id="send-btn" class="send-btn" disabled>Send</button>
+          <p id="file-name" style="margin-top: 10px;"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="processing-container" style="display: none; margin-top: 30px; text-align: center;">
+      <p id="processing-text">در حال پردازش...</p>
+      <div id="spinner" class="spinner"></div>
+      <div id="checkmark" style="display:none; font-size: 2rem; color: green;">✔️</div>
+      <p id="success-message" style="display:none; color: green;">پردازش با موفقیت انجام شد!</p>
+    </div>
+
+    <div style="margin-top: 40px;">
+      <textarea id="output-text" placeholder="متن خروجی در اینجا نمایش داده می‌ شود..." rows="10"></textarea>
+      <div class="text-actions" style="margin-top: 10px;">
+        <button onclick="clearText()">🗑 پاک کردن</button>
+        <button onclick="copyText()">📋 کپی</button>
+        <button onclick="exportToPDF()">📄 خروجی PDF</button>
+        <button onclick="exportToWord()">📝 خروجی Word</button>
+      </div>
+    </div>
+    
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/them.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+</body>
+</html>
